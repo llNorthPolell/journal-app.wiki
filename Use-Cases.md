@@ -1,9 +1,9 @@
-#1. User logs in (2 reads)
+# 1. User logs in (2 reads)
     • AuthProvider fetches and loads user info (1 read)
     • HomePage fetches and loads list of journals owned by user (1 read)
 
 
-#2. User creates journal (1 write)
+# 2. User creates journal (1 write)
 Assuming user logged in:
     • User clicks “Create New Journal” button
     • User enters input into prompt modal and clicks Save button
@@ -11,7 +11,7 @@ Assuming user logged in:
     • Update HomePage.journalList state by inserting new journal data without refreshing the page
 
 
-#3. User goes to journal dashboard
+# 3. User goes to journal dashboard
 Assuming user has logged in and journals exist:
     • User goes to Dashboard screen
     • DashboardProvider notifies DataProvider to load dashboard data
@@ -32,7 +32,7 @@ Assuming user has logged in and user has entered dashboard screen:
     • Journal component updates the last_updated timestamp and adds any new topics entered in this entry (1 write)
     • User is redirected to the dashboard
 
-#5. User searches for journal
+# 5. User searches for journal
 Assuming user has logged in, journals exist, and user has entered dashboard screen:
     • User types in keywords 
     • Dashboard component fetches filtered list of journals based on keywords
