@@ -1,9 +1,9 @@
-# 1. User logs in (2 reads)
+# 1. User logs in
     • AuthProvider fetches and loads user info (1 read)
     • HomePage fetches and loads list of journals owned by user (1 read)
 
 
-# 2. User creates journal (1 write)
+# 2. User creates journal
 Assuming user logged in:
     • User clicks “Create New Journal” button
     • User enters input into prompt modal and clicks Save button
