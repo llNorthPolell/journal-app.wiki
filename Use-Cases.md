@@ -20,7 +20,7 @@ Assuming user has logged in and journals exist:
 - DashboardPage creates each widget in configuration and populates with payload 
 
 
-#4. User creates new journal entry
+# 4. User creates new journal entry
 Assuming user has logged in and user has entered dashboard screen:
 - User clicks “+New Entry” button
 - JournalEntry fetches and loads topic list from DataProvider (via DashboardProvider)
