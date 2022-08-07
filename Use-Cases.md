@@ -1,0 +1,39 @@
+#1. User logs in (2 reads)
+    • AuthProvider fetches and loads user info (1 read)
+    • HomePage fetches and loads list of journals owned by user (1 read)
+
+
+#2. User creates journal (1 write)
+Assuming user logged in:
+    • User clicks “Create New Journal” button
+    • User enters input into prompt modal and clicks Save button
+    • HomePage component adds a new Journal document (1 write), and a document id is returned
+    • Update HomePage.journalList state by inserting new journal data without refreshing the page
+
+
+#3. User goes to journal dashboard
+Assuming user has logged in and journals exist:
+    • User goes to Dashboard screen
+    • DashboardProvider notifies DataProvider to load dashboard data
+    • DataProvider fetches Journal, Journal Entries, Dashboard configurations (3 reads)
+    • DashboardProvider parses Dashboard configuration and appends payloads for widgets 
+    • DashboardPage creates each widget in configuration and populates with payload 
+
+
+#4. User creates new journal entry
+Assuming user has logged in and user has entered dashboard screen:
+    • User clicks “+New Entry” button
+    • JournalEntry fetches and loads topic list from DataProvider (via DashboardProvider)
+    • JournalEntry page displays
+    • User fills in fields and clicks “Post”
+    • Front-end validation runs 
+    • Security Rules triggered
+    • JournalEntry component adds new Journal_Entry document (1 write)
+    • Journal component updates the last_updated timestamp and adds any new topics entered in this entry (1 write)
+    • User is redirected to the dashboard
+
+#5. User searches for journal
+Assuming user has logged in, journals exist, and user has entered dashboard screen:
+    • User types in keywords 
+    • Dashboard component fetches filtered list of journals based on keywords
+    • Dashboard component displays the search results
