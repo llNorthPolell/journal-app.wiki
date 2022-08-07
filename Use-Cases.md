@@ -30,7 +30,8 @@ Assuming user has logged in and user has entered dashboard screen:
 - Security Rules triggered
 - JournalEntry component adds new Journal_Entry document (1 write)
 - Journal component updates the last_updated timestamp and adds any new topics entered in this entry (1 write)
-- User is redirected to the dashboard
+- User is redirected to the Dashboard screen and everything under use case "3. User goes to journal dashboard" is run again.
+
 
 # 5. User searches for journal
 Assuming user has logged in, journals exist, and user has entered dashboard screen:
