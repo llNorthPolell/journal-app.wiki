@@ -47,5 +47,11 @@ Assuming user has logged in, journals exist, user has entered dashboard screen a
 - User fills in and submits form
 - Form gets journal id and next open position for widget (widget to be placed last by default) from DashboardProvider
 - DashboardProvider gets journal id and next open position from DataProvider cache
-- DashboardProvider passes form to DataProvider
-- DataProvider to update cache and write to database (1 write)
+- DashboardProvider stores form in temporary cache
+- Dashboard refreshes with new widget
+- User drags and drops widget to desired position
+- DashboardProvider updates position values of impacted widgets in cache
+- User clicks "Save Dashboard"
+- DashboardProvider passes temporary cache containing form and updated cache to DataProvider
+- DataProvider to write form to database (1 write)
+- DataProvider to compare each item in its cache against the updated cache from DashboardProvider and update if a difference is detected (n writes) 
