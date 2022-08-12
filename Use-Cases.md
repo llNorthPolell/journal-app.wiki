@@ -27,7 +27,6 @@ Assuming user has logged in and user has entered dashboard screen:
 - JournalEntry page displays
 - User fills in fields and clicks “Post”
 - Front-end validation runs 
-- Security Rules triggered
 - JournalEntry component adds new Journal_Entry document (1 write)
 - Journal component updates the last_updated timestamp and adds any new topics entered in this entry (1 write)
 - User is redirected to the Dashboard screen and everything under use case "3. User goes to journal dashboard" is run again.
@@ -38,3 +37,15 @@ Assuming user has logged in, journals exist, and user has entered dashboard scre
 - User types in keywords 
 - Dashboard component fetches filtered list of journals based on keywords
 - Dashboard component displays the search results
+
+# 6. User adds dashboard widget 
+Assuming user has logged in, journals exist, user has entered dashboard screen and journal entries exist:
+- User clicks gear icon 
+- Widget Menu modal is displayed
+- User selects required widget
+- Modal displays form corresponding to desired widget
+- User fills in and submits form
+- Form gets journal id and next open position for widget (widget to be placed last by default) from DashboardProvider
+- DashboardProvider gets journal id and next open position from DataProvider cache
+- DashboardProvider passes form to DataProvider
+- DataProvider to update cache and write to database (1 write)
