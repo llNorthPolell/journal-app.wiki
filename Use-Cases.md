@@ -1,6 +1,6 @@
 # 1. User logs in
-- AuthProvider fetches and loads user info (1 read)
-- HomePage fetches and loads list of journals owned by user (1 read)
+- AuthProvider fetches and loads user info (1 read?)
+- HomePage fetches and loads list of journals owned by user (n reads, where n is number of journals)
 
 
 # 2. User creates journal
@@ -15,7 +15,7 @@ Assuming user logged in:
 Assuming user has logged in and journals exist:
 - User goes to Dashboard screen
 - DashboardProvider notifies DataProvider to load dashboard data
-- DataProvider fetches Journal, Journal Entries, Dashboard configurations (3 reads)
+- DataProvider fetches Journal, Journal Entries, Dashboard configurations (n+m reads, where n = number of journal entries, m = number of dashboard configs)
 - DashboardProvider parses Dashboard configuration and appends payloads for widgets 
 - DashboardPage creates each widget in configuration and populates with payload 
 
