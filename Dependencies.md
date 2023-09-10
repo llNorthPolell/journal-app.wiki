@@ -7,7 +7,9 @@
 * MongoDB Atlas
 * Docker
 * Render.com
-
+* JUnit
+* Mockito
+* Testcontainers
 
 ## Frontend
 * ReactJS v17.0.2
