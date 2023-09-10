@@ -1,6 +1,12 @@
 ## Backend
 
-* Firebase v9
+* Firebase v9 (Prototype)
+* Java 17
+* Spring Boot 3.1.2
+* Postgres
+* MongoDB Atlas
+* Docker
+* Render.com
 
 
 ## Frontend
